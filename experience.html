@@ -4,202 +4,488 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Expériences professionnelles | Mathis Vilaplana</title>
-    <meta name="description" content="Découvrez les expériences professionnelles de Mathis Vilaplana en statistique, analyse de données et informatique décisionnelle.">
+
+    <meta name="description" content="Expériences professionnelles de Mathis Vilaplana en statistique, analyse de données et Business Intelligence.">
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .experience-page {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .experience-intro {
+            padding: 65px 20px 45px;
+            text-align: center;
+        }
+
+        .experience-intro h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 15px;
+        }
+
+        .experience-intro p {
+            max-width: 680px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+        .main-experience {
+            background: linear-gradient(135deg, #142B49, #24496F);
+            color: white;
+            border-radius: 20px;
+            padding: 38px;
+            margin: 20px 0 35px;
+            box-shadow: 0 12px 35px rgba(20, 43, 73, 0.13);
+        }
+
+        .experience-label {
+            color: #B9D0EA;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .main-experience h2 {
+            font-size: clamp(2rem, 5vw, 2.7rem);
+            margin: 15px 0 8px;
+        }
+
+        .main-experience h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #DCE8F5;
+        }
+
+        .main-experience .intro-text {
+            color: #E1EAF4;
+            line-height: 1.8;
+            max-width: 750px;
+            margin-top: 22px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.10);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 13px;
+            padding: 20px;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: clamp(1.7rem, 4vw, 2.3rem);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-description {
+            color: #DCE8F5;
+            font-size: 0.9rem;
+        }
+
+        .missions-title {
+            margin: 45px 0 20px;
+            font-size: 1.6rem;
+        }
+
+        .missions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .mission-card {
+            background: white;
+            border: 1px solid #E5EAF0;
+            border-radius: 15px;
+            padding: 24px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.035);
+        }
+
+        .mission-card h3 {
+            color: #183153;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .mission-card p {
+            color: #586575;
+            line-height: 1.75;
+            margin: 0;
+        }
+
+        .technical-section {
+            margin-top: 35px;
+            padding: 25px;
+            background: #F1F5F9;
+            border-radius: 15px;
+        }
+
+        .technical-section h3 {
+            color: #183153;
+            margin-bottom: 18px;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tech-tag {
+            background: white;
+            border: 1px solid #DCE4ED;
+            color: #294665;
+            border-radius: 30px;
+            padding: 9px 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .secondary-experience {
+            margin-top: 60px;
+        }
+
+        .secondary-card {
+            background: white;
+            border: 1px solid #E5EAF0;
+            border-radius: 18px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        .secondary-card h2 {
+            color: #183153;
+            margin: 12px 0 8px;
+        }
+
+        .secondary-card h3 {
+            font-size: 1.05rem;
+            color: #52749B;
+            margin-bottom: 18px;
+        }
+
+        .secondary-card p {
+            color: #586575;
+            line-height: 1.8;
+        }
+
+        .secondary-missions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .secondary-mission {
+            background: #F7F9FC;
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        .secondary-mission h4 {
+            color: #183153;
+            margin-bottom: 9px;
+        }
+
+        .secondary-mission p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .conclusion {
+            margin: 60px 0 30px;
+            padding: 35px;
+            background: #F1F5F9;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        .conclusion h2 {
+            color: #183153;
+            margin-bottom: 15px;
+        }
+
+        .conclusion p {
+            max-width: 750px;
+            margin: 0 auto 22px;
+            line-height: 1.8;
+            color: #586575;
+        }
+
+        @media (max-width: 700px) {
+            .experience-page {
+                padding: 12px;
+            }
+
+            .experience-intro {
+                padding: 40px 10px 25px;
+            }
+
+            .main-experience {
+                padding: 25px 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .stat-item {
+                padding: 15px;
+            }
+
+            .missions-grid,
+            .secondary-missions {
+                grid-template-columns: 1fr;
+            }
+
+            .secondary-card {
+                padding: 22px;
+            }
+
+            .conclusion {
+                padding: 25px 18px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <header class="header">
-    <div class="container">
-        <a href="index.html" class="logo">Mathis Vilaplana</a>
-        <nav>
-            <a href="index.html">Accueil</a>
-            <a href="documents.html">Documents</a>
-            <a href="projets.html">Projets</a>
-            <a href="experience.html">Expériences</a>
-            <a href="contact.html">Contact</a>
-        </nav>
-    </div>
+    <a href="index.html" class="logo">MATHIS VILAPLANA</a>
+
+    <nav>
+        <a href="index.html">Accueil</a>
+        <a href="documents.html">Documents</a>
+        <a href="projets.html">Projets</a>
+        <a href="experience.html">Expériences</a>
+        <a href="contact.html">Contact</a>
+    </nav>
 </header>
 
-<main>
+<main class="experience-page">
 
-    <section class="hero">
+    <section class="experience-intro">
         <p class="eyebrow">PARCOURS PROFESSIONNEL</p>
         <h1>Mes expériences professionnelles</h1>
         <p>
             Des expériences complémentaires en statistique,
-            traitement de données et développement d'outils
+            exploitation des données et développement d'outils
             d'aide au pilotage.
         </p>
     </section>
 
-    <section class="section">
-        <div class="card">
-            <p class="eyebrow">AOÛT 2025 — AOÛT 2026 · ALTERNANCE</p>
-            <h2>CPAM du Var</h2>
-            <h3>Technicien statistique en alternance</h3>
+    <!-- EXPÉRIENCE PRINCIPALE : CPAM -->
 
-            <p>
-                Au sein de la Caisse Primaire d'Assurance Maladie
-                du Var, j'ai participé à des activités de préparation,
-                d'exploitation et de valorisation des données.
-                Cette expérience m'a permis de développer mes
-                compétences techniques dans un environnement
-                professionnel et de contribuer au suivi de l'activité.
-            </p>
+    <section class="main-experience">
 
-            <div class="cards">
+        <p class="experience-label">
+            Août 2025 – Août 2026 · Alternance
+        </p>
 
-                <article class="card">
-                    <h3>Préparation et traitement des données</h3>
-                    <p>
-                        Extraction, structuration et transformation
-                        de données à partir de bases Oracle et SQL.
-                        Mise en œuvre de processus ETL portant sur
-                        plus de 5 000 observations.
-                    </p>
-                </article>
+        <h2>CPAM du Var</h2>
 
-                <article class="card">
-                    <h3>Analyse et pilotage</h3>
-                    <p>
-                        Conception de tableaux de bord Power BI
-                        et suivi de plus de 20 indicateurs clés
-                        liés au risque, à la santé et à la prévention.
-                    </p>
-                </article>
+        <h3>Technicien statistique en alternance</h3>
 
-                <article class="card">
-                    <h3>Gestion des bases de données</h3>
-                    <p>
-                        Participation à la refonte d'une base
-                        de données SQL Server et amélioration
-                        de l'organisation des données exploitées.
-                    </p>
-                </article>
+        <p class="intro-text">
+            Au sein de la Caisse Primaire d'Assurance Maladie du Var,
+            j'ai contribué à la préparation, à l'exploitation et à
+            la valorisation des données. Cette expérience m'a permis
+            de mobiliser des compétences en gestion de bases de données,
+            analyse statistique et informatique décisionnelle, tout
+            en participant au suivi de l'activité des équipes.
+        </p>
 
-                <article class="card">
-                    <h3>Optimisation des processus</h3>
-                    <p>
-                        Contribution à l'amélioration du processus
-                        de revue hebdomadaire, avec un gain de temps
-                        estimé à 30 %.
-                    </p>
-                </article>
+        <div class="stats-grid">
 
-                <article class="card">
-                    <h3>Communication et restitution</h3>
-                    <p>
-                        Présentation des indicateurs et des résultats
-                        aux équipes et aux responsables afin
-                        d'accompagner le suivi de l'activité.
-                    </p>
-                </article>
-
+            <div class="stat-item">
+                <span class="stat-number">5 000+</span>
+                <span class="stat-description">Observations traitées</span>
             </div>
 
-            <div class="section">
-                <h3>Environnement technique</h3>
-                <p>
-                    Oracle · SQL · SQL Server · Excel · Power BI · ETL
-                </p>
+            <div class="stat-item">
+                <span class="stat-number">20+</span>
+                <span class="stat-description">Indicateurs clés suivis</span>
             </div>
 
-            <div class="cards">
-                <article class="card">
-                    <p class="eyebrow">PLUS DE</p>
-                    <h2>5 000</h2>
-                    <p>Observations traitées</p>
-                </article>
-
-                <article class="card">
-                    <p class="eyebrow">PLUS DE</p>
-                    <h2>20</h2>
-                    <p>Indicateurs suivis</p>
-                </article>
-
-                <article class="card">
-                    <p class="eyebrow">JUSQU'À</p>
-                    <h2>30 %</h2>
-                    <p>De gain de temps sur le processus de revue</p>
-                </article>
+            <div class="stat-item">
+                <span class="stat-number">30 %</span>
+                <span class="stat-description">Gain de temps sur la revue hebdomadaire</span>
             </div>
 
         </div>
+
     </section>
 
-    <section class="section">
-        <div class="card">
-            <p class="eyebrow">MARS 2025 — MAI 2025 · STAGE</p>
+    <!-- MISSIONS CPAM -->
+
+    <section>
+
+        <h2 class="missions-title">Missions et réalisations</h2>
+
+        <div class="missions-grid">
+
+            <article class="mission-card">
+                <h3>01 · Préparation et traitement des données</h3>
+                <p>
+                    Extraction, structuration et transformation de données
+                    sous Oracle et Excel. Mise en œuvre de processus ETL
+                    portant sur plus de 5 000 observations.
+                </p>
+            </article>
+
+            <article class="mission-card">
+                <h3>02 · Analyse et pilotage de l'activité</h3>
+                <p>
+                    Conception de tableaux de bord Power BI et suivi
+                    de plus de 20 indicateurs clés de performance
+                    liés au risque, à la santé et à la prévention.
+                </p>
+            </article>
+
+            <article class="mission-card">
+                <h3>03 · Gestion des bases de données</h3>
+                <p>
+                    Participation à des projets de données, notamment
+                    à la refonte d'une base SQL Server et à l'amélioration
+                    de l'organisation des données exploitées.
+                </p>
+            </article>
+
+            <article class="mission-card">
+                <h3>04 · Optimisation des processus</h3>
+                <p>
+                    Contribution à l'amélioration du processus de revue
+                    hebdomadaire, permettant un gain de temps estimé
+                    à 30 %.
+                </p>
+            </article>
+
+            <article class="mission-card">
+                <h3>05 · Communication et restitution</h3>
+                <p>
+                    Présentation des résultats et des indicateurs
+                    aux équipes et aux responsables pour accompagner
+                    le suivi de l'activité et la prise de décision.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- ENVIRONNEMENT TECHNIQUE -->
+
+    <section class="technical-section">
+
+        <h3>Environnement technique</h3>
+
+        <div class="tech-tags">
+            <span class="tech-tag">SQL</span>
+            <span class="tech-tag">Oracle</span>
+            <span class="tech-tag">SQL Server</span>
+            <span class="tech-tag">Excel</span>
+            <span class="tech-tag">Power BI</span>
+            <span class="tech-tag">ETL</span>
+        </div>
+
+    </section>
+
+    <!-- SECONDE EXPÉRIENCE -->
+
+    <section class="secondary-experience">
+
+        <p class="eyebrow">MARS 2025 – MAI 2025 · STAGE</p>
+
+        <h2>Une première expérience en environnement informatique</h2>
+
+        <article class="secondary-card">
+
             <h2>Mairie de Mauguio</h2>
+
             <h3>Technicien statistique – Direction des systèmes d'information</h3>
 
             <p>
-                Cette première expérience professionnelle m'a permis
-                de découvrir l'exploitation de données issues
-                d'un système d'information et le développement
-                d'outils de suivi et de supervision.
+                Au sein de la direction des systèmes d'information,
+                j'ai travaillé sur l'exploitation des données de
+                supervision informatique et le développement d'outils
+                permettant d'améliorer le suivi de l'infrastructure.
             </p>
 
-            <div class="cards">
+            <div class="secondary-missions">
 
-                <article class="card">
-                    <h3>Supervision informatique</h3>
+                <div class="secondary-mission">
+                    <h4>Supervision informatique</h4>
                     <p>
-                        Exploitation de données issues de Centreon
-                        et de sa base MariaDB pour le suivi
-                        de l'infrastructure informatique.
+                        Exploitation des données issues de Centreon
+                        et de sa base MariaDB.
                     </p>
-                </article>
+                </div>
 
-                <article class="card">
-                    <h3>Automatisation du reporting</h3>
+                <div class="secondary-mission">
+                    <h4>Reporting automatisé</h4>
                     <p>
                         Développement de rapports HTML quotidiens
-                        avec R Markdown à partir des données
-                        de supervision.
+                        avec R Markdown.
                     </p>
-                </article>
+                </div>
 
-                <article class="card">
-                    <h3>Développement d'outils</h3>
+                <div class="secondary-mission">
+                    <h4>Développement d'outils</h4>
                     <p>
                         Conception d'un outil de supervision
-                        à l'aide de R Shiny et participation
-                        à la formation de l'équipe aux techniques
-                        d'analyse statistique.
+                        avec R Shiny.
                     </p>
-                </article>
+                </div>
 
             </div>
 
-            <div class="section">
+            <div class="technical-section">
                 <h3>Environnement technique</h3>
-                <p>
-                    R · R Markdown · R Shiny · Centreon · MariaDB
-                </p>
+
+                <div class="tech-tags">
+                    <span class="tech-tag">R</span>
+                    <span class="tech-tag">R Markdown</span>
+                    <span class="tech-tag">R Shiny</span>
+                    <span class="tech-tag">Centreon</span>
+                    <span class="tech-tag">MariaDB</span>
+                </div>
             </div>
-        </div>
+
+        </article>
+
     </section>
 
-    <section class="section">
-        <div class="card">
-            <h2>Un parcours entre statistique et informatique décisionnelle</h2>
-            <p>
-                Ces expériences ont renforcé mon intérêt pour
-                l'exploitation des données, la modélisation
-                statistique et l'aide à la décision.
-                Elles constituent aujourd'hui un socle pratique
-                pour poursuivre mon parcours en économétrie,
-                statistique et gestion des risques.
-            </p>
-            <a href="contact.html" class="button">
-                Me contacter
-            </a>
-        </div>
+    <!-- CONCLUSION -->
+
+    <section class="conclusion">
+
+        <h2>De la donnée à la décision</h2>
+
+        <p>
+            Ces expériences ont renforcé mon intérêt pour
+            l'exploitation des données, la modélisation statistique
+            et l'aide à la décision. Elles constituent un socle
+            pratique que je souhaite approfondir dans le cadre
+            de mon parcours en économétrie, statistique et gestion des risques.
+        </p>
+
+        <a href="contact.html" class="button">Me contacter</a>
+
     </section>
 
 </main>
