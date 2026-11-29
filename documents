@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents | Portfolio personnel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <a href="index.html" class="logo">MON PORTFOLIO</a>
+
+    <nav>
+        <a href="index.html">Accueil</a>
+        <a href="documents.html" class="active">Documents</a>
+        <a href="projets.html">Projets</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+        <p class="eyebrow">RESSOURCES & DOCUMENTS</p>
+
+        <h1>Mes <span>documents</span></h1>
+
+        <p class="hero-description">
+            Retrouvez ici les principaux documents relatifs
+            à mon parcours académique et professionnel.
+            Les fichiers sont disponibles en consultation
+            et en téléchargement.
+        </p>
+    </section>
+
+    <section class="section">
+        <p class="eyebrow">PARCOURS PROFESSIONNEL</p>
+        <h2>Curriculum Vitae</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>CV — Français</h3>
+                <p>Présentation de mon parcours, de mes expériences et de mes compétences.</p>
+                <span>Document à venir</span>
+            </div>
+
+            <div class="card">
+                <h3>CV — Anglais</h3>
+                <p>English version of my professional résumé.</p>
+                <span>Document à venir</span>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="eyebrow">FORMATION</p>
+        <h2>Documents académiques</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Relevés de notes</h3>
+                <p>Documents relatifs à mon parcours universitaire.</p>
+                <span>Document à venir</span>
+            </div>
+
+            <div class="card">
+                <h3>Diplômes et certifications</h3>
+                <p>Justificatifs de formation et certifications obtenues.</p>
+                <span>Document à venir</span>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="eyebrow">TRAVAUX & ÉTUDES</p>
+        <h2>Rapports et productions</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Rapports de projets</h3>
+                <p>Travaux universitaires et études statistiques.</p>
+                <a href="projets.html">
+                    <span>Découvrir mes projets →</span>
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>Documents complémentaires</h3>
+                <p>Autres productions et ressources professionnelles.</p>
+                <span>Documents à venir</span>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 [Prénom NOM] — Portfolio personnel</p>
+</footer>
+
+</body>
+</html>
