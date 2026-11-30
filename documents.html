@@ -11,13 +11,257 @@
     <meta name="description" content="Retrouvez le CV, les documents académiques et les certifications de Mathis Vilaplana.">
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Styles propres à la page Documents */
+
+        .doc-page {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .doc-hero {
+            padding: 65px 15px 45px;
+            text-align: center;
+        }
+
+        .doc-hero h1 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            margin: 15px 0;
+            color: #183153;
+        }
+
+        .doc-hero h2 {
+            color: #52749b;
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .doc-hero p:not(.eyebrow) {
+            max-width: 720px;
+            margin: auto;
+            line-height: 1.8;
+            color: #64748b;
+        }
+
+        .doc-section {
+            margin-bottom: 55px;
+        }
+
+        .doc-section-title {
+            color: #183153;
+            margin-bottom: 22px;
+            font-size: 1.7rem;
+        }
+
+        /* Cartes */
+
+        .doc-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .doc-card {
+            background: white;
+            border: 1px solid #e5eaf0;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 5px 20px rgba(24,49,83,0.035);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .doc-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(24,49,83,0.08);
+        }
+
+        .doc-card h3 {
+            color: #183153;
+            font-size: 1.2rem;
+            margin: 12px 0;
+        }
+
+        .doc-card p {
+            color: #64748b;
+            line-height: 1.75;
+        }
+
+        .doc-label {
+            color: #52749b;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .doc-card .button {
+            align-self: flex-start;
+            margin-top: auto;
+        }
+
+        .doc-download {
+            margin-top: 15px;
+            font-size: 0.92rem;
+        }
+
+        .doc-download a {
+            color: #31577e;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .doc-download a:hover {
+            text-decoration: underline;
+        }
+
+        /* Carte principale */
+
+        .doc-feature {
+            background: linear-gradient(135deg, #183153, #31577e);
+            color: white;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .doc-feature::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 50%;
+            right: -85px;
+            top: -90px;
+            box-shadow: 0 0 0 25px rgba(255,255,255,0.025),
+                        0 0 0 50px rgba(255,255,255,0.025);
+            pointer-events: none;
+        }
+
+        .doc-feature .doc-label {
+            color: #c5d8ed;
+        }
+
+        .doc-feature h3 {
+            color: white;
+            font-size: 1.4rem;
+        }
+
+        .doc-feature p {
+            color: #e4edf7;
+        }
+
+        .doc-feature .doc-download a {
+            color: #dce8f5;
+        }
+
+        .doc-feature .button {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Informations complémentaires */
+
+        .doc-info {
+            background: #f1f5f9;
+            border-radius: 18px;
+            padding: 30px;
+        }
+
+        .doc-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .doc-info-item {
+            background: white;
+            border: 1px solid #e5eaf0;
+            border-radius: 13px;
+            padding: 22px;
+        }
+
+        .doc-info-item h3 {
+            color: #183153;
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+        }
+
+        .doc-info-item p {
+            color: #64748b;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* Conclusion */
+
+        .doc-conclusion {
+            text-align: center;
+            padding: 35px;
+            background: #f1f5f9;
+            border-radius: 18px;
+            margin-bottom: 45px;
+        }
+
+        .doc-conclusion h2 {
+            color: #183153;
+            margin-bottom: 15px;
+        }
+
+        .doc-conclusion p {
+            color: #64748b;
+            max-width: 720px;
+            margin: 0 auto 22px;
+            line-height: 1.8;
+        }
+
+        .doc-conclusion-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 700px) {
+            .doc-page {
+                padding: 12px;
+            }
+
+            .doc-hero {
+                padding: 40px 10px 30px;
+            }
+
+            .doc-grid,
+            .doc-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .doc-card {
+                padding: 23px;
+            }
+
+            .doc-info {
+                padding: 20px;
+            }
+
+            .doc-conclusion {
+                padding: 25px 18px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
     <!-- En-tête et navigation -->
     <header class="header">
-
         <a href="index.html" class="logo">MATHIS VILAPLANA</a>
 
         <nav>
@@ -27,16 +271,14 @@
             <a href="experience.html">Expériences</a>
             <a href="contact.html">Contact</a>
         </nav>
-
     </header>
 
-
-    <main>
+    <main class="doc-page">
 
         <!-- Introduction -->
-        <section class="hero">
+        <section class="doc-hero">
 
-            <p class="eyebrow">Portfolio académique et professionnel</p>
+            <p class="eyebrow">PORTFOLIO ACADÉMIQUE ET PROFESSIONNEL</p>
 
             <h1>Mes documents</h1>
 
@@ -51,11 +293,10 @@
 
         </section>
 
-
         <!-- CV -->
-        <section class="section">
+        <section class="doc-section">
 
-            <h2>Curriculum Vitae</h2>
+            <h2 class="doc-section-title">Curriculum Vitae</h2>
 
             <p>
                 Retrouvez mon CV présentant mon parcours en science des données,
@@ -63,11 +304,11 @@
                 expériences professionnelles.
             </p>
 
-            <div class="cards">
+            <div class="doc-grid">
 
-                <article class="card">
+                <article class="doc-card doc-feature">
 
-                    <p class="eyebrow">Version française</p>
+                    <p class="doc-label">VERSION FRANÇAISE</p>
 
                     <h3>CV – Mathis Vilaplana</h3>
 
@@ -83,7 +324,7 @@
                         Consulter le CV
                     </a>
 
-                    <p>
+                    <p class="doc-download">
                         <a href="CV_Mathis_Vilaplana_FR.pdf" download>
                             Télécharger le PDF
                         </a>
@@ -91,10 +332,9 @@
 
                 </article>
 
+                <article class="doc-card">
 
-                <article class="card">
-
-                    <p class="eyebrow">Version anglaise</p>
+                    <p class="doc-label">ENGLISH VERSION</p>
 
                     <h3>CV – English version</h3>
 
@@ -111,17 +351,16 @@
 
         </section>
 
-
         <!-- Formation -->
-        <section class="section">
+        <section class="doc-section">
 
-            <h2>Formation académique</h2>
+            <h2 class="doc-section-title">Formation académique</h2>
 
-            <div class="cards">
+            <div class="doc-grid">
 
-                <article class="card">
+                <article class="doc-card">
 
-                    <p class="eyebrow">2026 – 2027</p>
+                    <p class="doc-label">2026 – 2027</p>
 
                     <h3>Master 1 Économétrie et Statistique</h3>
 
@@ -134,16 +373,13 @@
 
                 </article>
 
+                <article class="doc-card">
 
-                <article class="card">
-
-                    <p class="eyebrow">2023 – 2026</p>
+                    <p class="doc-label">2023 – 2026</p>
 
                     <h3>BUT Science des Données</h3>
 
-                    <p>
-                        IUT d'Avignon.
-                    </p>
+                    <p>IUT d'Avignon.</p>
 
                     <p>
                         Formation en statistique, informatique décisionnelle,
@@ -158,19 +394,18 @@
 
         </section>
 
-
         <!-- Certifications -->
-        <section class="section">
+        <section class="doc-section">
 
-            <h2>Certifications</h2>
+            <h2 class="doc-section-title">Certifications</h2>
 
-            <div class="cards">
+            <div class="doc-grid">
 
-                <article class="card">
+                <article class="doc-card">
 
-                    <p class="eyebrow">Certification linguistique</p>
+                    <p class="doc-label">CERTIFICATION LINGUISTIQUE</p>
 
-                        <h3>Duolingo English Test</h3>
+                    <h3>Duolingo English Test</h3>
 
                     <p>
                         Certification officielle attestant de mon niveau
@@ -188,7 +423,7 @@
                         Consulter la certification
                     </a>
 
-                    <p>
+                    <p class="doc-download">
                         <a href="Certification_Anglais_Duolingo_C1.pdf" download>
                             Télécharger le PDF
                         </a>
@@ -200,15 +435,14 @@
 
         </section>
 
-
         <!-- Documents complémentaires -->
-        <section class="section">
+        <section class="doc-section">
 
-            <h2>Documents complémentaires</h2>
+            <h2 class="doc-section-title">Documents complémentaires</h2>
 
-            <div class="cards">
+            <div class="doc-grid">
 
-                <article class="card">
+                <article class="doc-card">
 
                     <h3>Expériences professionnelles</h3>
 
@@ -221,8 +455,7 @@
 
                 </article>
 
-
-                <article class="card">
+                <article class="doc-card">
 
                     <h3>Travaux académiques</h3>
 
@@ -241,44 +474,30 @@
 
         </section>
 
-
         <!-- Navigation complémentaire -->
-        <section class="section">
+        <section class="doc-conclusion">
 
             <h2>Découvrir mon parcours</h2>
 
-            <div class="cards">
+            <p>
+                Consultez mes réalisations académiques ou découvrez
+                mes expériences professionnelles pour en savoir
+                davantage sur mon parcours.
+            </p>
 
-                <article class="card">
+            <div class="doc-conclusion-links">
 
-                    <h3>Mes projets</h3>
+                <a href="projets.html" class="button">
+                    Voir mes projets
+                </a>
 
-                    <p>
-                        Découvrez mes travaux en statistique,
-                        économétrie et science des données.
-                    </p>
+                <a href="experience.html" class="button">
+                    Mes expériences
+                </a>
 
-                    <a href="projets.html" class="button">
-                        Voir les projets
-                    </a>
-
-                </article>
-
-
-                <article class="card">
-
-                    <h3>Me contacter</h3>
-
-                    <p>
-                        Pour toute question concernant mon parcours
-                        ou une opportunité professionnelle.
-                    </p>
-
-                    <a href="contact.html" class="button">
-                        Me contacter
-                    </a>
-
-                </article>
+                <a href="contact.html" class="button">
+                    Me contacter
+                </a>
 
             </div>
 
@@ -286,12 +505,9 @@
 
     </main>
 
-
     <!-- Pied de page -->
     <footer>
-
         <p>© 2026 Mathis Vilaplana — Portfolio personnel</p>
-
     </footer>
 
 </body>
