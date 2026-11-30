@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Projects | Mathis Vilaplana</title>
+    <meta name="description" content="Explore Mathis Vilaplana's projects in statistics, econometrics, data science and risk management.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Page-specific styles for Projects */
+
+        .proj-page {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .proj-hero {
+            padding: 65px 15px 45px;
+            text-align: center;
+        }
+
+        .proj-hero h1 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            margin: 15px 0;
+            color: #183153;
+        }
+
+        .proj-hero h2 {
+            color: #52749b;
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .proj-hero p:not(.eyebrow) {
+            max-width: 720px;
+            margin: auto;
+            line-height: 1.8;
+            color: #64748b;
+        }
+
+        .proj-section {
+            margin-bottom: 55px;
+        }
+
+        .proj-section-title {
+            color: #183153;
+            margin-bottom: 22px;
+            font-size: 1.7rem;
+        }
+
+        /* Project grid */
+
+        .proj-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .proj-card {
+            background: white;
+            border: 1px solid #e5eaf0;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 5px 20px rgba(24,49,83,0.035);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .proj-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(24,49,83,0.08);
+        }
+
+        .proj-card h3 {
+            color: #183153;
+            font-size: 1.25rem;
+            margin: 12px 0;
+        }
+
+        .proj-card p {
+            color: #64748b;
+            line-height: 1.75;
+        }
+
+        .proj-card p strong {
+            color: #31577e;
+        }
+
+        .proj-card .button {
+            align-self: flex-start;
+            margin-top: auto;
+            padding-top: 12px;
+        }
+
+        .proj-label {
+            color: #52749b;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        /* Featured project */
+
+        .proj-feature {
+            background: linear-gradient(135deg, #183153, #31577e);
+            color: white;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .proj-feature::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 50%;
+            right: -85px;
+            top: -90px;
+            box-shadow: 0 0 0 25px rgba(255,255,255,0.025),
+                        0 0 0 50px rgba(255,255,255,0.025);
+            pointer-events: none;
+        }
+
+        .proj-feature .proj-label {
+            color: #c5d8ed;
+        }
+
+        .proj-feature h3 {
+            color: white;
+            font-size: 1.55rem;
+        }
+
+        .proj-feature p {
+            color: #e4edf7;
+        }
+
+        .proj-feature p strong {
+            color: #dce8f5;
+        }
+
+        .proj-card .button {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Tools section */
+
+        .proj-tools {
+            background: #f1f5f9;
+            border-radius: 18px;
+            padding: 30px;
+        }
+
+        .proj-tools-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .proj-tool {
+            background: white;
+            border: 1px solid #e5eaf0;
+            border-radius: 13px;
+            padding: 20px;
+        }
+
+        .proj-tool h3 {
+            color: #183153;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .proj-tool p {
+            color: #64748b;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* Conclusion */
+
+        .proj-conclusion {
+            text-align: center;
+            padding: 35px;
+            background: #f1f5f9;
+            border-radius: 18px;
+            margin-bottom: 45px;
+        }
+
+        .proj-conclusion h2 {
+            color: #183153;
+            margin-bottom: 15px;
+        }
+
+        .proj-conclusion p {
+            color: #64748b;
+            max-width: 720px;
+            margin: 0 auto 22px;
+            line-height: 1.8;
+        }
+
+        .proj-conclusion-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 850px) {
+            .proj-tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .proj-page {
+                padding: 12px;
+            }
+
+            .proj-hero {
+                padding: 40px 10px 30px;
+            }
+
+            .proj-grid,
+            .proj-tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .proj-card {
+                padding: 23px;
+            }
+
+            .proj-tools {
+                padding: 20px;
+            }
+
+            .proj-conclusion {
+                padding: 25px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="index-en.html" class="logo">MATHIS VILAPLANA</a>
+
+        <nav>
+            <a href="index-en.html">Home</a>
+            <a href="documents-en.html">Documents</a>
+            <a href="projects-en.html" aria-current="page">Projects</a>
+            <a href="experience-en.html">Experience</a>
+            <a href="contact-en.html">Contact</a>
+            <span class="language-switch"><a href="projets.html">FR</a> | <a href="projects-en.html" aria-current="page">EN</a></span>
+        </nav>
+    </header>
+
+    <main class="proj-page">
+
+        <section class="proj-hero">
+            <p class="eyebrow">ACADEMIC PORTFOLIO</p>
+
+            <h1>My projects</h1>
+
+            <h2>Statistics, econometrics and data science</h2>
+
+            <p>
+                Explore a selection of projects completed during my
+                Bachelor's degree in Data Science and my Master's
+                degree in Econometrics and Statistics. These projects
+                demonstrate my ability to apply statistical and
+                econometric methods to analyse data and address
+                real-world issues.
+            </p>
+        </section>
+
+        <!-- Econometrics and risk management -->
+
+        <section class="proj-section">
+
+            <h2 class="proj-section-title">
+                Econometrics and risk management
+            </h2>
+
+            <div class="proj-grid">
+
+                <article class="proj-card proj-feature">
+                    <p class="proj-label">MASTER'S YEAR 1 · ECONOMETRICS</p>
+
+                    <h3>Analysis of the factors driving bank profitability</h3>
+
+                    <p>
+                        Econometric analysis of the impact of credit risk
+                        on the profitability of banks using panel data.
+                        The study focuses in particular on the relationship
+                        between non-performing loans and bank profitability.
+                    </p>
+
+                    <p>
+                        <strong>Approach:</strong> estimation of pooled OLS
+                        and fixed-effects models, econometric testing
+                        and analysis of the robustness of the results.
+                    </p>
+
+                    <p>
+                        <strong>Tools:</strong> Stata, Excel.
+                    </p>
+                </article>
+
+                <article class="proj-card">
+                    <p class="proj-label">BACHELOR'S YEAR 3 · DATA SCIENCE</p>
+
+                    <h3>Credit scoring and default risk</h3>
+
+                    <p>
+                        Development of a classification approach to identify
+                        borrower profiles presenting a risk of default on
+                        a bank loan. Analysis of borrower characteristics
+                        and modelling of the probability of default.
+                    </p>
+
+                    <p>
+                        <strong>Methods:</strong> logistic regression,
+                        classification, variable selection using BIC
+                        and LASSO, SVM and Random Forest.
+                    </p>
+
+                    <p>
+                        <strong>Tools:</strong> R, Python.
+                    </p>
+
+                    <a href="https://canva.link/m5zm253qyp7l67c"
+                       class="button"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View the report
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Statistical analysis and modelling -->
+
+        <section class="proj-section">
+
+            <h2 class="proj-section-title">
+                Statistical analysis and modelling
+            </h2>
+
+            <div class="proj-grid">
+
+                <article class="proj-card">
+                    <p class="proj-label">BACHELOR'S · STATISTICS</p>
+
+                    <h3>Survival data analysis</h3>
+
+                    <p>
+                        Study of duration data and time until an event
+                        occurs. Analysis of survival patterns and
+                        implementation of statistical methods suited
+                        to censored data.
+                    </p>
+
+                    <p>
+                        <strong>Areas:</strong> applied statistics,
+                        duration analysis and probability.
+                    </p>
+                </article>
+
+                <article class="proj-card">
+                    <p class="proj-label">BACHELOR'S · TIME SERIES</p>
+
+                    <h3>Automotive sales forecasting</h3>
+
+                    <p>
+                        Analysis of changes in automotive sales and
+                        exploration of models to study time trends
+                        and generate forecasts.
+                    </p>
+
+                    <p>
+                        <strong>Methods:</strong> descriptive analysis,
+                        time-series modelling and forecasting.
+                    </p>
+
+                    <a href="https://canva.link/jahy4t8b0q4ldmt"
+                       class="button"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View the report
+                    </a>
+                </article>
+
+                <article class="proj-card">
+                    <p class="proj-label">BACHELOR'S · STATISTICAL MODELLING</p>
+
+                    <h3>Air pollution in Shanghai</h3>
+
+                    <p>
+                        Analysis of factors associated with air pollution
+                        in Shanghai. Study of relationships between
+                        explanatory variables and pollution indicators
+                        using statistical models.
+                    </p>
+
+                    <p>
+                        <strong>Methods:</strong> multiple regression,
+                        ARMA models and comparison tests
+                        (Tukey and Scheffé).
+                    </p>
+
+                    <a href="https://canva.link/zvl0qqd12gnzwch"
+                       class="button"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View the presentation
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Technical environment -->
+
+        <section class="proj-section">
+
+            <h2 class="proj-section-title">
+                Tools and technologies
+            </h2>
+
+            <div class="proj-tools">
+
+                <div class="proj-tools-grid">
+
+                    <article class="proj-tool">
+                        <h3>Programming languages</h3>
+                        <p>R, Python, SAS, SQL.</p>
+                    </article>
+
+                    <article class="proj-tool">
+                        <h3>Econometrics and statistics</h3>
+                        <p>
+                            Stata, regression models, statistical tests,
+                            time series and panel data.
+                        </p>
+                    </article>
+
+                    <article class="proj-tool">
+                        <h3>Databases</h3>
+                        <p>
+                            Oracle, SQL Server, data manipulation
+                            and transformation.
+                        </p>
+                    </article>
+
+                    <article class="proj-tool">
+                        <h3>Visualisation and reporting</h3>
+                        <p>
+                            Power BI, R Shiny, dashboards,
+                            indicators and statistical reporting.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+
+        <section class="proj-conclusion">
+
+            <h2>From analysis to modelling</h2>
+
+            <p>
+                These projects demonstrate the range of statistical
+                and econometric methods applied throughout my studies.
+                They reflect my interest in quantitative analysis,
+                modelling and the study of issues related to risk,
+                banking and finance.
+            </p>
+
+            <div class="proj-conclusion-links">
+                <a href="documents-en.html" class="button">
+                    View my documents
+                </a>
+
+                <a href="contact-en.html" class="button">
+                    Contact me
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Mathis Vilaplana — Personal portfolio</p>
+    </footer>
+
+</body>
+</html>
