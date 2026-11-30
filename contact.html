@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -8,9 +8,213 @@
 
     <title>Contact | Mathis Vilaplana</title>
 
-    <meta name="description" content="Contactez Mathis Vilaplana, étudiant en Master Économétrie et Statistique à l'ISFA Lyon 1.">
+    <meta name="description" content="Contactez Mathis Vilaplana, étudiant en Master Économétrie et Statistique à l'ISFA Lyon 1, à la recherche d'un stage en 2027 et d'une alternance pour son Master 2.">
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Styles propres à la page Contact */
+
+        .contact-page {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .contact-hero {
+            text-align: center;
+            padding: 65px 15px 45px;
+        }
+
+        .contact-hero h1 {
+            color: #183153;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            margin: 15px 0;
+        }
+
+        .contact-hero h2 {
+            color: #52749b;
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .contact-hero p:not(.eyebrow) {
+            max-width: 720px;
+            margin: auto;
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        .contact-section {
+            margin-bottom: 55px;
+        }
+
+        .contact-section h2 {
+            color: #183153;
+            font-size: 1.7rem;
+            margin-bottom: 22px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .contact-card {
+            background: white;
+            border: 1px solid #e5eaf0;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 5px 20px rgba(24,49,83,0.035);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-card h3 {
+            color: #183153;
+            font-size: 1.25rem;
+            margin: 12px 0;
+        }
+
+        .contact-card p {
+            color: #64748b;
+            line-height: 1.75;
+        }
+
+        .contact-card .button {
+            align-self: flex-start;
+            margin-top: 12px;
+        }
+
+        .contact-card .contact-detail {
+            font-weight: 600;
+            color: #31577e;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-label {
+            color: #52749b;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        /* Recherche professionnelle */
+
+        .opportunity-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .opportunity-card {
+            background: #f1f5f9;
+            border: 1px solid #e5eaf0;
+            border-radius: 18px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .opportunity-card h3 {
+            color: #183153;
+            font-size: 1.4rem;
+            margin: 12px 0;
+        }
+
+        .opportunity-card p {
+            color: #64748b;
+            line-height: 1.75;
+        }
+
+        .opportunity-card .button {
+            align-self: flex-start;
+            margin-top: auto;
+            padding-top: 15px;
+        }
+
+        .opportunity-period {
+            color: #31577e;
+            font-weight: 700;
+        }
+
+        /* Domaines recherchés */
+
+        .contact-fields {
+            background: white;
+            border: 1px solid #e5eaf0;
+            border-radius: 18px;
+            padding: 28px;
+        }
+
+        .contact-fields p {
+            color: #64748b;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* Navigation complémentaire */
+
+        .contact-more {
+            text-align: center;
+            padding: 35px;
+            background: #f1f5f9;
+            border-radius: 18px;
+            margin-bottom: 45px;
+        }
+
+        .contact-more h2 {
+            color: #183153;
+            margin-bottom: 15px;
+        }
+
+        .contact-more p {
+            color: #64748b;
+            max-width: 650px;
+            margin: 0 auto 22px;
+            line-height: 1.8;
+        }
+
+        .contact-more-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 700px) {
+            .contact-page {
+                padding: 12px;
+            }
+
+            .contact-hero {
+                padding: 40px 10px 30px;
+            }
+
+            .contact-grid,
+            .opportunity-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-card,
+            .opportunity-card {
+                padding: 23px;
+            }
+
+            .contact-fields {
+                padding: 23px;
+            }
+
+            .contact-more {
+                padding: 25px 18px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -30,13 +234,12 @@
 
     </header>
 
-
-    <main>
+    <main class="contact-page">
 
         <!-- Introduction -->
-        <section class="hero">
+        <section class="contact-hero">
 
-            <p class="eyebrow">Échange professionnel</p>
+            <p class="eyebrow">ÉCHANGE PROFESSIONNEL</p>
 
             <h1>Me contacter</h1>
 
@@ -44,30 +247,30 @@
 
             <p>
                 Vous souhaitez échanger au sujet de mon parcours,
-                de mes compétences ou d'une opportunité de stage
-                en statistique, économétrie, data ou gestion des risques ?
-
-                Je serais ravi de pouvoir discuter avec vous.
+                de mes compétences ou d'une opportunité professionnelle ?
+                Je suis ouvert aux échanges avec les recruteurs et
+                les professionnels des secteurs de la banque,
+                de l'assurance et de la finance.
             </p>
 
         </section>
 
-
         <!-- Coordonnées -->
-        <section class="section">
+        <section class="contact-section">
 
             <h2>Mes coordonnées</h2>
 
-            <div class="cards">
+            <div class="contact-grid">
 
-                <article class="card">
+                <article class="contact-card">
 
-                    <p class="eyebrow">E-mail</p>
+                    <p class="contact-label">E-mail</p>
 
                     <h3>Adresse professionnelle</h3>
 
                     <p>
                         Pour toute demande d'information,
+                        proposition de stage ou d'alternance,
                         ou échange professionnel.
                     </p>
 
@@ -76,22 +279,21 @@
                         M'envoyer un e-mail
                     </a>
 
-                    <p>
+                    <p class="contact-detail">
                         pro.mathis.vilaplana@gmail.com
                     </p>
 
                 </article>
 
+                <article class="contact-card">
 
-                <article class="card">
-
-                    <p class="eyebrow">Réseau professionnel</p>
+                    <p class="contact-label">Réseau professionnel</p>
 
                     <h3>LinkedIn</h3>
 
                     <p>
-                        Retrouvez mon parcours, mes expériences
-                        et mon actualité professionnelle.
+                        Retrouvez mon parcours, mes expériences,
+                        mes projets et mon actualité professionnelle.
                     </p>
 
                     <a href="https://www.linkedin.com/in/mathis-vilaplana-89433a311/"
@@ -107,85 +309,120 @@
 
         </section>
 
+        <!-- Recherche d'opportunités -->
+        <section class="contact-section">
 
-        <!-- Recherche de stage -->
-        <section class="section">
+            <h2>Mes recherches pour 2027</h2>
 
-            <h2>Recherche de stage</h2>
+            <div class="opportunity-grid">
 
-            <div class="card">
+                <article class="opportunity-card">
 
-                <p class="eyebrow">Opportunités professionnelles</p>
+                    <p class="contact-label">Master 1 · Stage</p>
 
-                <h3>Stage de fin de Master 1</h3>
+                    <h3>Stage de fin de M1</h3>
 
-                <p>
-                    Dans le cadre de mon Master 1 Économétrie et Statistique
-                    à l'ISFA Lyon 1, je recherche un stage d'une durée
-                    minimale de cinq semaines à partir de mai 2027.
-                </p>
+                    <p class="opportunity-period">
+                        À partir de mai 2027 · 5 semaines minimum
+                    </p>
+
+                    <p>
+                        Dans le cadre de mon Master 1 Économétrie
+                        et Statistique à l'ISFA – Université Lyon 1,
+                        je recherche un stage me permettant de mettre
+                        en pratique mes compétences en analyse
+                        statistique et quantitative.
+                    </p>
+
+                    <a href="mailto:pro.mathis.vilaplana@gmail.com?subject=Opportunit%C3%A9%20de%20stage"
+                       class="button">
+                        Proposer une opportunité de stage
+                    </a>
+
+                </article>
+
+                <article class="opportunity-card">
+
+                    <p class="contact-label">Master 2 · Alternance</p>
+
+                    <h3>Alternance pour mon M2</h3>
+
+                    <p class="opportunity-period">
+                        Rentrée 2027 · Année universitaire 2027–2028
+                    </p>
+
+                    <p>
+                        En perspective de ma deuxième année de Master,
+                        je recherche également une alternance afin
+                        de poursuivre ma formation en associant
+                        enseignements universitaires et expérience
+                        professionnelle en entreprise.
+                    </p>
+
+                    <a href="mailto:pro.mathis.vilaplana@gmail.com?subject=Opportunit%C3%A9%20d'alternance%20M2"
+                       class="button">
+                        Proposer une opportunité d'alternance
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Domaines professionnels -->
+        <section class="contact-section">
+
+            <h2>Domaines recherchés</h2>
+
+            <div class="contact-fields">
 
                 <p>
                     Je suis particulièrement intéressé par les missions
-                    en statistique, économétrie, data analysis,
-                    modélisation et gestion des risques, notamment
-                    dans les secteurs de la banque et de l'assurance.
+                    en <strong>statistique, économétrie, analyse de données,
+                    modélisation quantitative et gestion des risques</strong>.
+                    Je souhaite notamment évoluer dans les secteurs
+                    de la banque, de l'assurance et de la finance.
                 </p>
 
-                <a href="mailto:pro.mathis.vilaplana@gmail.com?subject=Opportunit%C3%A9%20de%20stage"
-                   class="button">
-                    Me contacter
+            </div>
+
+        </section>
+
+        <!-- Navigation complémentaire -->
+        <section class="contact-more">
+
+            <h2>En savoir plus sur mon parcours</h2>
+
+            <p>
+                Découvrez ma formation, mes expériences professionnelles
+                et les projets réalisés au cours de mon parcours
+                en statistique et science des données.
+            </p>
+
+            <div class="contact-more-links">
+
+                <a href="index.html" class="button">
+                    Mon parcours
+                </a>
+
+                <a href="experience.html" class="button">
+                    Mes expériences
+                </a>
+
+                <a href="projets.html" class="button">
+                    Mes projets
+                </a>
+
+                <a href="documents.html" class="button">
+                    Mes documents
                 </a>
 
             </div>
 
         </section>
 
-
-        <!-- Navigation complémentaire -->
-        <section class="section">
-
-            <h2>En savoir plus</h2>
-
-            <div class="cards">
-
-                <article class="card">
-
-                    <h3>Mon parcours</h3>
-
-                    <p>
-                        Découvrez ma formation, mes expériences
-                        et mes compétences.
-                    </p>
-
-                    <a href="index.html" class="button">
-                        Retour à l'accueil
-                    </a>
-
-                </article>
-
-
-                <article class="card">
-
-                    <h3>Mes projets</h3>
-
-                    <p>
-                        Consultez mes travaux en statistique,
-                        économétrie et science des données.
-                    </p>
-
-                    <a href="projets.html" class="button">
-                        Découvrir mes projets
-                    </a>
-
-                </article>
-
-            </div>
-
-        </section>
-
     </main>
-
 
     <!-- Pied de page -->
     <footer>
@@ -196,3 +433,4 @@
 
 </body>
 </html>
+```
