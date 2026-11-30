@@ -1,0 +1,566 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Professional Experience | Mathis Vilaplana</title>
+    <meta name="description" content="Explore Mathis Vilaplana’s professional experience in statistics and data analysis.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Styles specific to the Experience page */
+
+        .language-switch { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; font-size: 0.9rem; }
+        .language-switch a { text-decoration: none; }
+        .language-switch a.active { font-weight: 700; color: #183153; }
+
+        .exp-page {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .exp-hero {
+            padding: 65px 15px 45px;
+            text-align: center;
+        }
+
+        .exp-hero h1 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            margin: 15px 0;
+            color: #183153;
+        }
+
+        .exp-hero p:not(.eyebrow) {
+            max-width: 680px;
+            margin: auto;
+            line-height: 1.8;
+            color: #64748b;
+        }
+
+        .exp-section {
+            margin-bottom: 55px;
+        }
+
+        .exp-section-title {
+            color: #183153;
+            margin-bottom: 22px;
+            font-size: 1.7rem;
+        }
+
+        /* Carte principale CPAM */
+
+        .exp-main-card {
+            background: linear-gradient(135deg, #183153, #31577e);
+            color: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 12px 30px rgba(24, 49, 83, 0.13);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exp-main-card::after {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 50%;
+            right: -80px;
+            top: -90px;
+            box-shadow: 0 0 0 25px rgba(255,255,255,0.025),
+                        0 0 0 50px rgba(255,255,255,0.025);
+            pointer-events: none;
+        }
+
+        .exp-date {
+            color: #c5d8ed;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+        }
+
+        .exp-main-card h2 {
+            font-size: clamp(2rem, 5vw, 2.6rem);
+            margin: 14px 0 7px;
+            color: white;
+        }
+
+        .exp-job {
+            font-size: 1.15rem;
+            color: #dce8f5;
+            margin-bottom: 20px;
+        }
+
+        .exp-description {
+            max-width: 780px;
+            color: #e4edf7;
+            line-height: 1.85;
+        }
+
+        /* Chiffres clés */
+
+        .exp-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 32px;
+        }
+
+        .exp-stat {
+            background: rgba(255,255,255,0.10);
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 13px;
+            padding: 20px;
+        }
+
+        .exp-stat strong {
+            display: block;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .exp-stat span {
+            color: #dce8f5;
+            font-size: 0.88rem;
+        }
+
+        /* Responsibilities */
+
+        .exp-missions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .exp-mission {
+            background: white;
+            border: 1px solid #e5eaf0;
+            border-radius: 15px;
+            padding: 25px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .exp-mission:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(24,49,83,0.08);
+        }
+
+        .exp-mission-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #edf3f9;
+            border-radius: 11px;
+            color: #31577e;
+            font-size: 1.25rem;
+            margin-bottom: 17px;
+        }
+
+        .exp-mission h3 {
+            color: #183153;
+            margin-bottom: 11px;
+            font-size: 1.08rem;
+        }
+
+        .exp-mission p {
+            color: #64748b;
+            line-height: 1.75;
+            margin: 0;
+        }
+
+        /* Technologies */
+
+        .exp-tech {
+            background: #f1f5f9;
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 28px;
+        }
+
+        .exp-tech h3 {
+            color: #183153;
+            margin-bottom: 17px;
+        }
+
+        .exp-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .exp-tag {
+            background: white;
+            color: #31577e;
+            border: 1px solid #dce5ef;
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        /* Deuxième expérience */
+
+        .exp-secondary {
+            background: white;
+            border: 1px solid #e5eaf0;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(24,49,83,0.035);
+        }
+
+        .exp-secondary h2 {
+            color: #183153;
+            margin: 12px 0 8px;
+        }
+
+        .exp-secondary h3 {
+            color: #52749b;
+            font-size: 1.05rem;
+            margin-bottom: 18px;
+        }
+
+        .exp-secondary > p {
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        .exp-secondary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .exp-secondary-item {
+            background: #f7f9fc;
+            padding: 19px;
+            border-radius: 12px;
+        }
+
+        .exp-secondary-item h4 {
+            color: #183153;
+            margin-bottom: 10px;
+        }
+
+        .exp-secondary-item p {
+            color: #64748b;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* Conclusion */
+
+        .exp-conclusion {
+            text-align: center;
+            padding: 35px;
+            background: #f1f5f9;
+            border-radius: 18px;
+            margin-bottom: 45px;
+        }
+
+        .exp-conclusion h2 {
+            color: #183153;
+            margin-bottom: 15px;
+        }
+
+        .exp-conclusion p {
+            color: #64748b;
+            max-width: 720px;
+            margin: 0 auto 22px;
+            line-height: 1.8;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 700px) {
+            .exp-page {
+                padding: 12px;
+            }
+
+            .exp-hero {
+                padding: 40px 10px 30px;
+            }
+
+            .exp-main-card {
+                padding: 25px 20px;
+            }
+
+            .exp-stats {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .exp-stat {
+                padding: 15px;
+            }
+
+            .exp-missions,
+            .exp-secondary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .exp-secondary {
+                padding: 22px;
+            }
+
+            .exp-conclusion {
+                padding: 25px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation : structure identique à l'accueil -->
+    <header class="header">
+        <a href="index-en.html" class="logo">MATHIS VILAPLANA</a>
+
+        <nav>
+            <a href="index-en.html">Home</a>
+            <a href="documents-en.html">Documents</a>
+            <a href="projects-en.html">Projects</a>
+            <a href="experience-en.html">Experience</a>
+            <a href="contact-en.html">Contact</a>
+            <span class="language-switch">
+                <a href="experience.html">FR</a>
+                <span>|</span>
+                <a href="experience-en.html" class="active">EN</a>
+            </span>
+        </nav>
+    </header>
+
+    <main class="exp-page">
+
+        <!-- Introduction -->
+        <section class="exp-hero">
+            <p class="eyebrow">PROFESSIONAL EXPERIENCE</p>
+
+            <h1>My Professional Experience</h1>
+
+            <p>
+                Complementary experience in statistics, data processing
+                and business intelligence, supporting analysis
+                and informed decision-making.
+            </p>
+        </section>
+
+        <!-- CPAM DU VAR -->
+        <section class="exp-section">
+
+            <div class="exp-main-card">
+
+                <p class="exp-date">August 2025 – August 2026 · Apprenticeship</p>
+
+                <h2>CPAM du Var</h2>
+
+                <p class="exp-job">Statistical Technician (Apprenticeship)</p>
+
+                <p class="exp-description">
+                    At the CPAM du Var (French National Health Insurance Fund),
+                    I contributed to data preparation, processing and
+                    analysis. This experience helped me develop skills
+                    in database management, statistical analysis and
+                    business intelligence, while supporting activity
+                    monitoring.
+                </p>
+
+                <div class="exp-stats">
+
+                    <div class="exp-stat">
+                        <strong>5 000+</strong>
+                        <span>Records processed</span>
+                    </div>
+
+                    <div class="exp-stat">
+                        <strong>20+</strong>
+                        <span>Key performance indicators monitored</span>
+                    </div>
+
+                    <div class="exp-stat">
+                        <strong>30 %</strong>
+                        <span>Time saved on the weekly review process</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MISSIONS -->
+        <section class="exp-section">
+
+            <h2 class="exp-section-title">Responsibilities and Achievements</h2>
+
+            <div class="exp-missions">
+
+                <article class="exp-mission">
+                    <div class="exp-mission-icon">⌘</div>
+                    <h3>Data Preparation and Processing</h3>
+                    <p>
+                        Extracting, structuring and transforming data
+                        using Oracle and Excel. Implementing ETL
+                        processes involving more than 5,000 records.
+                    </p>
+                </article>
+
+                <article class="exp-mission">
+                    <div class="exp-mission-icon">▥</div>
+                    <h3>Business Analysis and Monitoring</h3>
+                    <p>
+                        Designing Power BI dashboards and monitoring
+                        more than 20 key indicators related to risk,
+                        health and prevention.
+                    </p>
+                </article>
+
+                <article class="exp-mission">
+                    <div class="exp-mission-icon">▤</div>
+                    <h3>Database Management</h3>
+                    <p>
+                        Contributing to data projects, including
+                        the redesign of a SQL Server database and
+                        improvements to the organisation of
+                        the data used.
+                    </p>
+                </article>
+
+                <article class="exp-mission">
+                    <div class="exp-mission-icon">↗</div>
+                    <h3>Process Improvement</h3>
+                    <p>
+                        Helping improve the weekly review process,
+                        resulting in an estimated 30% time saving.
+                    </p>
+                </article>
+
+                <article class="exp-mission">
+                    <div class="exp-mission-icon">◎</div>
+                    <h3>Communication and Reporting</h3>
+                    <p>
+                        Presenting results and indicators to teams
+                        and managers to support activity monitoring
+                        and decision-making.
+                    </p>
+                </article>
+
+            </div>
+
+            <div class="exp-tech">
+                <h3>Technical Environment</h3>
+
+                <div class="exp-tags">
+                    <span class="exp-tag">Oracle SQL</span>
+                    <span class="exp-tag">SQL Server</span>
+                    <span class="exp-tag">Excel</span>
+                    <span class="exp-tag">Power BI</span>
+                    <span class="exp-tag">ETL</span>
+                    <span class="exp-tag">Microsoft Visual Studio</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- MAIRIE DE MAUGUIO -->
+        <section class="exp-section">
+
+            <p class="eyebrow">MARCH 2025 – MAY 2025 · INTERNSHIP</p>
+
+            <h2 class="exp-section-title">
+                An Initial Experience in an IT Environment
+            </h2>
+
+            <div class="exp-secondary">
+
+                <h2>Mauguio Town Hall</h2>
+
+                <h3>Statistical Technician – Information Systems Department</h3>
+
+                <p>
+                    Within the Information Systems Department,
+                    I worked with IT monitoring data and developed
+                    tools to improve infrastructure monitoring.
+                </p>
+
+                <div class="exp-secondary-grid">
+
+                    <div class="exp-secondary-item">
+                        <h4>IT Monitoring</h4>
+                        <p>
+                            Working with data from Centreon
+                            and its MariaDB database.
+                        </p>
+                    </div>
+
+                    <div class="exp-secondary-item">
+                        <h4>Automated Reporting</h4>
+                        <p>
+                            Developing daily HTML reports
+                            using R Markdown.
+                        </p>
+                    </div>
+
+                    <div class="exp-secondary-item">
+                        <h4>Tool Development</h4>
+                        <p>
+                            Designing a monitoring tool
+                            using R Shiny.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="exp-tech">
+                    <h3>Technical Environment</h3>
+
+                    <div class="exp-tags">
+                        <span class="exp-tag">R</span>
+                        <span class="exp-tag">R Markdown</span>
+                        <span class="exp-tag">R Shiny</span>
+                        <span class="exp-tag">Centreon</span>
+                        <span class="exp-tag">SQL</span>
+                        <span class="exp-tag">MariaDB</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONCLUSION -->
+        <section class="exp-conclusion">
+
+            <h2>From Data to Decision-Making</h2>
+
+            <p>
+                These experiences have strengthened my interest in
+                data analysis, statistical modelling and decision-making.
+                They provide a practical foundation that I aim to build
+                on throughout my studies in econometrics, statistics
+                and risk management.
+            </p>
+
+            <a href="contact-en.html" class="button">Contact me</a>
+
+        </section>
+
+    </main>
+
+    <!-- Pied de page : conservé -->
+    <footer>
+        <p>© 2026 Mathis Vilaplana — Personal Portfolio</p>
+    </footer>
+
+</body>
+</html>
