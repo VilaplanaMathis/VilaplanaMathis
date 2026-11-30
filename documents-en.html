@@ -1,0 +1,563 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Documents | Mathis Vilaplana</title>
+
+    <meta name="description" content="Find Mathis Vilaplana's CV, academic documents and certifications.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Styles propres à la page Documents */
+
+        .doc-page {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .doc-hero {
+            padding: 65px 15px 45px;
+            text-align: center;
+        }
+
+        .doc-hero h1 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            margin: 15px 0;
+            color: #183153;
+        }
+
+        .doc-hero h2 {
+            color: #52749b;
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .doc-hero p:not(.eyebrow) {
+            max-width: 720px;
+            margin: auto;
+            line-height: 1.8;
+            color: #64748b;
+        }
+
+        .doc-section {
+            margin-bottom: 55px;
+        }
+
+        .doc-section-title {
+            color: #183153;
+            margin-bottom: 22px;
+            font-size: 1.7rem;
+        }
+
+        /* Cartes */
+
+        .doc-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .doc-card {
+            background: white;
+            border: 1px solid #e5eaf0;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 5px 20px rgba(24,49,83,0.035);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .doc-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(24,49,83,0.08);
+        }
+
+        .doc-card h3 {
+            color: #183153;
+            font-size: 1.2rem;
+            margin: 12px 0;
+        }
+
+        .doc-card p {
+            color: #64748b;
+            line-height: 1.75;
+        }
+
+        .doc-label {
+            color: #52749b;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .doc-card .button {
+            align-self: flex-start;
+            margin-top: auto;
+        }
+
+        .doc-download {
+            margin-top: 15px;
+            font-size: 0.92rem;
+        }
+
+        .doc-download a {
+            color: #31577e;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .doc-download a:hover {
+            text-decoration: underline;
+        }
+
+        /* Carte principale */
+
+        .doc-feature {
+            background: linear-gradient(135deg, #183153, #31577e);
+            color: white;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .doc-feature::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 50%;
+            right: -85px;
+            top: -90px;
+            box-shadow: 0 0 0 25px rgba(255,255,255,0.025),
+                        0 0 0 50px rgba(255,255,255,0.025);
+            pointer-events: none;
+        }
+
+        .doc-feature .doc-label {
+            color: #c5d8ed;
+        }
+
+        .doc-feature h3 {
+            color: white;
+            font-size: 1.4rem;
+        }
+
+        .doc-feature p {
+            color: #e4edf7;
+        }
+
+        .doc-feature .doc-download a {
+            color: #dce8f5;
+        }
+
+        .doc-feature .button {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Informations complémentaires */
+
+        .doc-info {
+            background: #f1f5f9;
+            border-radius: 18px;
+            padding: 30px;
+        }
+
+        .doc-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .doc-info-item {
+            background: white;
+            border: 1px solid #e5eaf0;
+            border-radius: 13px;
+            padding: 22px;
+        }
+
+        .doc-info-item h3 {
+            color: #183153;
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+        }
+
+        .doc-info-item p {
+            color: #64748b;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* Conclusion */
+
+        .doc-conclusion {
+            text-align: center;
+            padding: 35px;
+            background: #f1f5f9;
+            border-radius: 18px;
+            margin-bottom: 45px;
+        }
+
+        .doc-conclusion h2 {
+            color: #183153;
+            margin-bottom: 15px;
+        }
+
+        .doc-conclusion p {
+            color: #64748b;
+            max-width: 720px;
+            margin: 0 auto 22px;
+            line-height: 1.8;
+        }
+
+        .doc-conclusion-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 700px) {
+            .doc-page {
+                padding: 12px;
+            }
+
+            .doc-hero {
+                padding: 40px 10px 30px;
+            }
+
+            .doc-grid,
+            .doc-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .doc-card {
+                padding: 23px;
+            }
+
+            .doc-info {
+                padding: 20px;
+            }
+
+            .doc-conclusion {
+                padding: 25px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header and navigation -->
+    <header class="header">
+        <a href="index-en.html" class="logo">MATHIS VILAPLANA</a>
+
+        <nav>
+            <a href="index-en.html">Home</a>
+            <a href="documents-en.html">Documents</a>
+            <a href="projects-en.html">Projects</a>
+            <a href="experience-en.html">Experience</a>
+            <a href="contact-en.html">Contact</a>
+            <span class="language-switch"><a href="documents.html">FR</a> | <a href="documents-en.html" aria-current="page">EN</a></span>
+        </nav>
+    </header>
+
+    <main class="doc-page">
+
+        <!-- Introduction -->
+        <section class="doc-hero">
+
+            <p class="eyebrow">ACADEMIC AND PROFESSIONAL PORTFOLIO</p>
+
+            <h1>My documents</h1>
+
+            <h2>Background, education and certifications</h2>
+
+            <p>
+                Explore a selection of documents presenting my academic background,
+                professional experience and skills. Available documents can be viewed
+                online or downloaded in PDF format.
+            </p>
+
+        </section>
+
+        <!-- CV -->
+        <section class="doc-section">
+
+            <h2 class="doc-section-title">Curriculum Vitae</h2>
+
+            <p>
+                My CV provides an overview of my data science background,
+                my studies in econometrics and statistics, and my
+                professional experience.
+            </p>
+
+            <div class="doc-grid">
+
+                <article class="doc-card doc-feature">
+
+                    <p class="doc-label">FRENCH VERSION</p>
+
+                    <h3>CV – Mathis Vilaplana</h3>
+
+                    <p>
+                        Academic background, professional experience,
+                        technical skills and projects.
+                    </p>
+
+                    <a href="CV_Mathis_Vilaplana_FR.pdf"
+                       class="button"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View CV
+                    </a>
+
+                    <p class="doc-download">
+                        <a href="CV_Mathis_Vilaplana_FR.pdf" download>
+                            Download PDF
+                        </a>
+                    </p>
+
+                </article>
+
+                <article class="doc-card">
+
+                    <p class="doc-label">ENGLISH VERSION</p>
+
+                    <h3>CV – English version</h3>
+
+                    <p>
+                        English version of my academic background,
+                        professional experience and technical skills.
+                    </p>
+
+                    <a href="CV_Mathis_Vilaplana_EN.pdf"
+                       class="button"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View CV
+                    </a>
+
+                    <p class="doc-download">
+                        <a href="CV_Mathis_Vilaplana_EN.pdf" download>
+                            Download PDF
+                        </a>
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Education -->
+        <section class="doc-section">
+
+            <h2 class="doc-section-title">Academic background</h2>
+
+            <div class="doc-grid">
+
+                <article class="doc-card">
+
+                    <p class="doc-label">2026 – 2027</p>
+
+                    <h3>First-year Master’s in Econometrics and Statistics</h3>
+
+                    <p>
+                        Institute of Financial and Insurance Sciences (ISFA),
+                        Claude Bernard University Lyon 1.
+                    </p>
+
+                    <p>Transcript to be added.</p>
+
+                </article>
+
+                <article class="doc-card">
+
+                    <p class="doc-label">2023 – 2026</p>
+
+                    <h3>Bachelor of Technology in Data Science</h3>
+
+                    <p>Avignon Institute of Technology.</p>
+
+                    <p>
+                        Training in statistics, business intelligence,
+                        programming and data analysis.
+                    </p>
+
+                    <p>Transcripts and degree certificate to be added.</p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Certifications -->
+        <section class="doc-section">
+
+            <h2 class="doc-section-title">Certifications</h2>
+
+            <div class="doc-grid">
+
+                <article class="doc-card">
+
+                    <p class="doc-label">LANGUAGE CERTIFICATION</p>
+
+                    <h3>Duolingo English Test</h3>
+
+                    <p>
+                        Official certification demonstrating my
+                        English language proficiency.
+                    </p>
+
+                    <p>
+                        <strong>Level:</strong> C1
+                    </p>
+
+                    <a href="Certification_Anglais_Duolingo_C1.pdf"
+                       class="button"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View certificate
+                    </a>
+
+                    <p class="doc-download">
+                        <a href="Certification_Anglais_Duolingo_C1.pdf" download>
+                            Download PDF
+                        </a>
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Additional documents -->
+        <section class="doc-section">
+
+            <h2 class="doc-section-title">Additional documents</h2>
+
+            <div class="doc-grid">
+
+                <article class="doc-card">
+
+                    <p class="doc-label">INTERNSHIP — MARCH TO MAY 2025</p>
+
+                    <h3>Letter of recommendation – Mauguio Town Hall</h3>
+
+                    <p>
+                        Letter of recommendation following my internship
+                        at Mauguio Town Hall.
+                    </p>
+
+                    <a href="Lettre_recommendation_stage_mathis_vilaplana.pdf"
+                       class="button"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View letter
+                    </a>
+
+                    <p class="doc-download">
+                        <a href="Lettre_recommendation_stage_mathis_vilaplana.pdf" download>
+                            Download PDF
+                        </a>
+                    </p>
+
+                </article>
+
+                <article class="doc-card">
+
+                    <p class="doc-label">WORK-STUDY PROGRAMME — AUGUST 2025 TO AUGUST 2026</p>
+
+                    <h3>End-of-placement assessment – CPAM du Var</h3>
+
+                    <p>
+                        Professional assessment completed at the end of
+                        my year as a statistical technician on a work-study programme.
+                    </p>
+
+                    <a href="Evaluation_alternance_cpam_vilaplana_mathis.pdf"
+                       class="button"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View assessment
+                    </a>
+
+                    <p class="doc-download">
+                        <a href="Evaluation_alternance_cpam_vilaplana_mathis.pdf" download>
+                            Download PDF
+                        </a>
+                    </p>
+
+                </article>
+
+                <article class="doc-card">
+
+                    <h3>Academic work</h3>
+
+                    <p>
+                        Explore reports and assignments completed as part
+                        of my studies.
+                    </p>
+
+                    <a href="projects-en.html" class="button">
+                        View my projects
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Further navigation -->
+        <section class="doc-conclusion">
+
+            <h2>Explore my background</h2>
+
+            <p>
+                Explore my academic work and professional experience
+                to learn more about my background.
+            </p>
+
+            <div class="doc-conclusion-links">
+
+                <a href="projects-en.html" class="button">
+                    View my projects
+                </a>
+
+                <a href="experience-en.html" class="button">
+                    My experience
+                </a>
+
+                <a href="contact-en.html" class="button">
+                    Contact me
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Mathis Vilaplana — Personal portfolio</p>
+    </footer>
+
+</body>
+</html>
