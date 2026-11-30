@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mathis Vilaplana | Econometrics and Statistics</title>
+
+    <meta name="description" content="Portfolio of Mathis Vilaplana, Master's student in Econometrics and Statistics at ISFA Lyon 1.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =====================================
+           HOMEPAGE-SPECIFIC STYLES
+        ===================================== */
+
+        .home-content {
+            --navy: #142b48;
+            --blue: #2874bd;
+            --pale-blue: #edf5fc;
+            --text: #34445a;
+            --muted: #718096;
+
+            color: var(--text);
+        }
+
+        /* INTRODUCTION */
+
+        .home-content .hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: 75px 7%;
+            background:
+                radial-gradient(circle at 85% 20%, rgba(80,157,224,.2), transparent 28%),
+                linear-gradient(125deg, #142b48, #1d4b75);
+            color: white;
+            border-radius: 0 0 22px 22px;
+        }
+
+        .home-content .hero::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: 340px;
+            height: 340px;
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 50%;
+            right: -100px;
+            bottom: -220px;
+        }
+
+        .home-content .hero-inner {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(240px, .7fr);
+            align-items: center;
+            gap: 55px;
+        }
+
+        .home-content .hero .eyebrow {
+            display: inline-block;
+            padding: 8px 14px;
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 30px;
+            color: #d7eaff;
+            background: rgba(255,255,255,.07);
+            font-size: .82rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .home-content .hero h1 {
+            color: white;
+            font-size: clamp(2.6rem, 6vw, 4.5rem);
+            letter-spacing: -2px;
+            margin: 22px 0 12px;
+            line-height: 1.1;
+        }
+
+        .home-content .hero h1 span {
+            color: #8bc7ff;
+        }
+
+        .home-content .hero h2 {
+            color: #dceafa;
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+
+        .home-content .hero-description {
+            max-width: 700px;
+            color: #c9d8e8;
+            line-height: 1.85;
+            font-size: 1rem;
+        }
+
+        .home-content .hero-photo {
+            width: 100%;
+            max-width: 310px;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            object-position: center 25%;
+            border-radius: 18px;
+            border: 4px solid rgba(255,255,255,.25);
+            box-shadow: 0 18px 40px rgba(0,0,0,.25);
+            justify-self: end;
+        }
+
+        .home-content .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .home-content .hero-buttons .button {
+            display: inline-block;
+            border-radius: 8px;
+            padding: 12px 19px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: .2s ease;
+        }
+
+        .home-content .hero-buttons .button:first-child {
+            background: white;
+            color: var(--navy);
+        }
+
+        .home-content .hero-buttons .button:last-child {
+            color: white;
+            border: 1px solid rgba(255,255,255,.4);
+            background: transparent;
+        }
+
+        .home-content .hero-buttons .button:hover {
+            transform: translateY(-3px);
+        }
+
+        /* SECTIONS */
+
+        .home-content .section {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 65px 25px 10px;
+        }
+
+        .home-content .section-heading {
+            margin-bottom: 28px;
+        }
+
+        .home-content .section-heading .eyebrow {
+            color: var(--blue);
+            font-size: .78rem;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .home-content .section-heading h2 {
+            color: var(--navy);
+            font-size: 1.9rem;
+            margin: 0 0 12px;
+        }
+
+        .home-content .section-heading p {
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 720px;
+        }
+
+        /* EDUCATION */
+
+        .home-content .education-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .home-content .education-card {
+            padding: 27px;
+            background: white;
+            border: 1px solid #e5ecf4;
+            border-top: 3px solid var(--blue);
+            border-radius: 14px;
+            box-shadow: 0 6px 22px rgba(20,45,75,.045);
+            transition: .25s ease;
+        }
+
+        .home-content .education-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 13px 28px rgba(20,45,75,.09);
+        }
+
+        .home-content .education-date {
+            color: var(--blue);
+            font-size: .82rem;
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .home-content .education-card h3 {
+            color: var(--navy);
+            font-size: 1.15rem;
+            margin: 13px 0 10px;
+        }
+
+        .home-content .education-place {
+            color: var(--muted);
+            font-size: .9rem;
+            line-height: 1.6;
+        }
+
+        .home-content .education-card p:last-child {
+            color: #617086;
+            line-height: 1.75;
+        }
+
+        /* SKILLS */
+
+        .home-content .skills-section {
+            margin-top: 65px;
+            padding: 65px 25px 75px;
+            background: #eef4fa;
+            border-top: 1px solid #e2ebf4;
+            border-bottom: 1px solid #e2ebf4;
+        }
+
+        .home-content .skills-inner {
+            max-width: 1120px;
+            margin: auto;
+        }
+
+        .home-content .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .home-content .skill-card {
+            padding: 23px 19px;
+            background: white;
+            border: 1px solid #e1eaf3;
+            border-radius: 13px;
+            box-shadow: 0 5px 17px rgba(20,45,75,.035);
+            transition: .25s ease;
+        }
+
+        .home-content .skill-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(20,45,75,.07);
+        }
+
+        .home-content .skill-symbol {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            margin-bottom: 17px;
+            border-radius: 10px;
+            color: var(--blue);
+            background: var(--pale-blue);
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .home-content .skill-card h3 {
+            color: var(--navy);
+            font-size: 1rem;
+            margin: 0 0 15px;
+        }
+
+        .home-content .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .home-content .skill-tags span {
+            padding: 6px 9px;
+            border: 1px solid #e5ebf2;
+            border-radius: 6px;
+            background: #f9fbfd;
+            color: #52647a;
+            font-size: .76rem;
+        }
+
+        /* PORTFOLIO LINKS */
+
+        .home-content .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 70px;
+        }
+
+        .home-content .portfolio-card {
+            display: flex;
+            flex-direction: column;
+            min-height: 205px;
+            padding: 23px;
+            border: 1px solid #e5ecf4;
+            border-radius: 13px;
+            background: white;
+            text-decoration: none;
+            box-shadow: 0 5px 18px rgba(20,45,75,.035);
+            transition: .25s ease;
+        }
+
+        .home-content .portfolio-card:hover {
+            transform: translateY(-5px);
+            border-color: #b8d4ee;
+            box-shadow: 0 12px 26px rgba(20,45,75,.08);
+        }
+
+        .home-content .portfolio-symbol {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--pale-blue);
+            color: var(--blue);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .home-content .portfolio-card h3 {
+            color: var(--navy);
+            font-size: 1.02rem;
+            margin: 0 0 9px;
+        }
+
+        .home-content .portfolio-card p {
+            color: var(--muted);
+            font-size: .86rem;
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        .home-content .portfolio-arrow {
+            color: var(--blue);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: auto;
+            padding-top: 16px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .home-content .skills-grid,
+            .home-content .portfolio-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .home-content .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .home-content .hero-photo {
+                width: 210px;
+                justify-self: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .home-content .hero {
+                padding: 55px 23px;
+            }
+
+            .home-content .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .home-content .education-grid,
+            .home-content .skills-grid,
+            .home-content .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .home-content .section {
+                padding: 50px 20px 5px;
+            }
+
+            .home-content .skills-section {
+                margin-top: 50px;
+                padding: 50px 20px;
+            }
+
+            .home-content .section-heading h2 {
+                font-size: 1.65rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header and navigation -->
+    <header class="header">
+        <a href="index-en.html" class="logo">MATHIS VILAPLANA</a>
+
+        <nav>
+            <a href="index-en.html">Home</a>
+            <a href="documents-en.html">Documents</a>
+            <a href="projects-en.html">Projects</a>
+            <a href="experience-en.html">Experience</a>
+            <a href="contact-en.html">Contact</a>
+            <span class="language-switch"><a href="index.html">FR</a> | <a href="index-en.html" aria-current="page">EN</a></span>
+        </nav>
+    </header>
+
+    <main class="home-content">
+
+        <!-- INTRODUCTION -->
+        <section class="hero">
+            <div class="hero-inner">
+
+                <div class="hero-copy">
+                    <p class="eyebrow">Academic and Professional Portfolio</p>
+
+                    <h1>Mathis <span>Vilaplana</span></h1>
+
+                    <h2>Master's Student in Econometrics and Statistics</h2>
+
+                    <p class="hero-description">
+                        I am currently pursuing a Master's degree in Econometrics
+                        and Statistics at the Institute of Financial and Insurance
+                        Sciences (ISFA), Université Lyon 1. I am developing skills
+                        in statistical analysis, econometric modelling and data
+                        processing.
+                    </p>
+
+                    <p class="hero-description">
+                        With a background in data science, I am particularly
+                        interested in the applications of statistics in banking,
+                        insurance, finance and risk management.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="projects-en.html" class="button">
+                            Explore my projects →
+                        </a>
+
+                        <a href="documents-en.html" class="button">
+                            View my documents
+                        </a>
+                    </div>
+                </div>
+
+                <img
+                    src="portrait-mathis.png"
+                    alt="Professional portrait of Mathis Vilaplana"
+                    class="hero-photo"
+                >
+
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section class="section">
+
+            <div class="section-heading">
+                <p class="eyebrow">Education</p>
+                <h2>My academic background</h2>
+                <p>
+                    A programme focused on quantitative analysis,
+                    data processing and statistical modelling.
+                </p>
+            </div>
+
+            <div class="education-grid">
+
+                <article class="education-card">
+                    <p class="education-date">2026 – 2027 · CURRENT</p>
+
+                    <h3>Master's Degree in Econometrics and Statistics</h3>
+
+                    <p class="education-place">
+                        Institute of Financial and Insurance Sciences (ISFA),
+                        Université Lyon 1
+                    </p>
+
+                    <p>
+                        Advanced study of statistical methods,
+                        econometrics and modelling, with applications
+                        to finance and risk-related fields.
+                    </p>
+                </article>
+
+                <article class="education-card">
+                    <p class="education-date">2023 – 2026</p>
+
+                    <h3>Bachelor of Technology in Data Science (BUT)</h3>
+
+                    <p class="education-place">
+                        Avignon Institute of Technology (IUT) – Avignon University
+                    </p>
+
+                    <p>
+                        Training in statistics, business intelligence,
+                        programming and data analysis, with a practical
+                        approach to data exploitation.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="skills-section">
+
+            <div class="skills-inner">
+
+                <div class="section-heading">
+                    <p class="eyebrow">Expertise</p>
+                    <h2>My areas of expertise</h2>
+                    <p>
+                        Complementary skills developed during my bachelor's
+                        degree, further strengthened during my Master's
+                        programme and applied in my work experience and projects.
+                    </p>
+                </div>
+
+                <div class="skills-grid">
+
+                    <article class="skill-card">
+                        <h3>Statistics & Econometrics</h3>
+
+                        <div class="skill-tags">
+                            <span>Statistical inference</span>
+                            <span>Linear regression</span>
+                            <span>Hypothesis testing</span>
+                            <span>PCA</span>
+                            <span>Correspondence analysis</span>
+                            <span>Time series</span>
+                            <span>Panel data</span>
+                            <span>Markov chains</span>
+                            <span>Stochastic processes</span>
+                        </div>
+                    </article>
+
+                    <article class="skill-card">
+                        <h3>Modelling & Risk</h3>
+
+                        <div class="skill-tags">
+                            <span>Credit scoring</span>
+                            <span>Logistic regression</span>
+                            <span>Classification</span>
+                            <span>Random Forest</span>
+                            <span>SVM</span>
+                            <span>Credit risk</span>
+                            <span>Banking risk</span>
+                        </div>
+                    </article>
+
+                    <article class="skill-card">
+                        <h3>Programming & Data</h3>
+
+                        <div class="skill-tags">
+                            <span>R</span>
+                            <span>Python</span>
+                            <span>SAS</span>
+                            <span>SQL</span>
+                            <span>Oracle</span>
+                            <span>SQL Server</span>
+                            <span>NoSQL</span>
+                            <span>ETL</span>
+                        </div>
+                    </article>
+
+                    <article class="skill-card">
+                        <h3>Business Intelligence</h3>
+
+                        <div class="skill-tags">
+                            <span>Power BI</span>
+                            <span>R Shiny</span>
+                            <span>Dashboards</span>
+                            <span>KPIs</span>
+                            <span>Reporting</span>
+                            <span>Data visualisation</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PORTFOLIO LINKS -->
+        <section class="section">
+
+            <div class="section-heading">
+                <p class="eyebrow">Explore</p>
+                <h2>Discover my portfolio</h2>
+                <p>
+                    Explore the different aspects of my background,
+                    projects and professional experience.
+                </p>
+            </div>
+
+            <div class="portfolio-grid">
+
+                <a href="experience-en.html" class="portfolio-card">
+                    <h3>Professional Experience</h3>
+                    <p>
+                        My work in statistics, key achievements
+                        and professional environments.
+                    </p>
+                    <span class="portfolio-arrow">→</span>
+                </a>
+
+                <a href="projects-en.html" class="portfolio-card">
+                    <h3>Projects</h3>
+                    <p>
+                        My work in statistics, econometrics,
+                        modelling and data analysis.
+                    </p>
+                    <span class="portfolio-arrow">→</span>
+                </a>
+
+                <a href="documents-en.html" class="portfolio-card">
+                    <h3>Documents</h3>
+                    <p>
+                        My CV, certifications and supporting
+                        documents related to my background.
+                    </p>
+                    <span class="portfolio-arrow">→</span>
+                </a>
+
+                <a href="contact-en.html" class="portfolio-card">
+                    <h3>Contact</h3>
+                    <p>
+                        My contact details and information
+                        about my internship search.
+                    </p>
+                    <span class="portfolio-arrow">→</span>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Mathis Vilaplana — Personal Portfolio</p>
+    </footer>
+
+</body>
+</html>
