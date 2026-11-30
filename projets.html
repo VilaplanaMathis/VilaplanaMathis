@@ -4,9 +4,255 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Projets | Mathis Vilaplana</title>
     <meta name="description" content="Découvrez les projets de Mathis Vilaplana en statistique, économétrie, data science et gestion des risques.">
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Styles propres à la page Projets */
+
+        .proj-page {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .proj-hero {
+            padding: 65px 15px 45px;
+            text-align: center;
+        }
+
+        .proj-hero h1 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            margin: 15px 0;
+            color: #183153;
+        }
+
+        .proj-hero h2 {
+            color: #52749b;
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .proj-hero p:not(.eyebrow) {
+            max-width: 720px;
+            margin: auto;
+            line-height: 1.8;
+            color: #64748b;
+        }
+
+        .proj-section {
+            margin-bottom: 55px;
+        }
+
+        .proj-section-title {
+            color: #183153;
+            margin-bottom: 22px;
+            font-size: 1.7rem;
+        }
+
+        /* Grille des projets */
+
+        .proj-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .proj-card {
+            background: white;
+            border: 1px solid #e5eaf0;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 5px 20px rgba(24,49,83,0.035);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .proj-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(24,49,83,0.08);
+        }
+
+        .proj-card h3 {
+            color: #183153;
+            font-size: 1.25rem;
+            margin: 12px 0;
+        }
+
+        .proj-card p {
+            color: #64748b;
+            line-height: 1.75;
+        }
+
+        .proj-card p strong {
+            color: #31577e;
+        }
+
+        .proj-card .button {
+            align-self: flex-start;
+            margin-top: auto;
+            padding-top: 12px;
+        }
+
+        .proj-label {
+            color: #52749b;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        /* Projet principal */
+
+        .proj-feature {
+            background: linear-gradient(135deg, #183153, #31577e);
+            color: white;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .proj-feature::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 50%;
+            right: -85px;
+            top: -90px;
+            box-shadow: 0 0 0 25px rgba(255,255,255,0.025),
+                        0 0 0 50px rgba(255,255,255,0.025);
+            pointer-events: none;
+        }
+
+        .proj-feature .proj-label {
+            color: #c5d8ed;
+        }
+
+        .proj-feature h3 {
+            color: white;
+            font-size: 1.55rem;
+        }
+
+        .proj-feature p {
+            color: #e4edf7;
+        }
+
+        .proj-feature p strong {
+            color: #dce8f5;
+        }
+
+        /* Liens et boutons */
+
+        .proj-card .button {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Section outils */
+
+        .proj-tools {
+            background: #f1f5f9;
+            border-radius: 18px;
+            padding: 30px;
+        }
+
+        .proj-tools-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .proj-tool {
+            background: white;
+            border: 1px solid #e5eaf0;
+            border-radius: 13px;
+            padding: 20px;
+        }
+
+        .proj-tool h3 {
+            color: #183153;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .proj-tool p {
+            color: #64748b;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* Conclusion */
+
+        .proj-conclusion {
+            text-align: center;
+            padding: 35px;
+            background: #f1f5f9;
+            border-radius: 18px;
+            margin-bottom: 45px;
+        }
+
+        .proj-conclusion h2 {
+            color: #183153;
+            margin-bottom: 15px;
+        }
+
+        .proj-conclusion p {
+            color: #64748b;
+            max-width: 720px;
+            margin: 0 auto 22px;
+            line-height: 1.8;
+        }
+
+        .proj-conclusion-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 850px) {
+            .proj-tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .proj-page {
+                padding: 12px;
+            }
+
+            .proj-hero {
+                padding: 40px 10px 30px;
+            }
+
+            .proj-grid,
+            .proj-tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .proj-card {
+                padding: 23px;
+            }
+
+            .proj-tools {
+                padding: 20px;
+            }
+
+            .proj-conclusion {
+                padding: 25px 18px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -24,11 +270,11 @@
         </nav>
     </header>
 
-    <main>
+    <main class="proj-page">
 
         <!-- Introduction -->
-        <section class="hero">
-            <p class="eyebrow">Portfolio académique</p>
+        <section class="proj-hero">
+            <p class="eyebrow">PORTFOLIO ACADÉMIQUE</p>
 
             <h1>Mes projets</h1>
 
@@ -43,15 +289,17 @@
             </p>
         </section>
 
+        <!-- Économétrie et gestion des risques -->
+        <section class="proj-section">
 
-        <!-- Projets principaux -->
-        <section class="section">
-            <h2>Économétrie et gestion des risques</h2>
+            <h2 class="proj-section-title">
+                Économétrie et gestion des risques
+            </h2>
 
-            <div class="cards">
+            <div class="proj-grid">
 
-                <article class="card">
-                    <p class="eyebrow">Master 1 · Économétrie</p>
+                <article class="proj-card proj-feature">
+                    <p class="proj-label">MASTER 1 · ÉCONOMÉTRIE</p>
 
                     <h3>Risque de crédit et rentabilité bancaire</h3>
 
@@ -74,9 +322,8 @@
                     </p>
                 </article>
 
-
-                <article class="card">
-                    <p class="eyebrow">BUT 3 · Science des Données</p>
+                <article class="proj-card">
+                    <p class="proj-label">BUT 3 · SCIENCE DES DONNÉES</p>
 
                     <h3>Scoring et risque de défaut de crédit</h3>
 
@@ -90,10 +337,10 @@
 
                     <p>
                         <strong>Méthodes :</strong> régression logistique,
-                        classification, apprentissage statistique, sélection de 
-                        variables avec BIC et LASSO.
-                        Utilisation de différentes méthodes de Machine Learning 
-                        telles que SVM et Random Forest.
+                        classification, apprentissage statistique,
+                        sélection de variables avec BIC et LASSO.
+                        Utilisation de différentes méthodes de Machine
+                        Learning telles que SVM et Random Forest.
                     </p>
 
                     <p>
@@ -111,15 +358,17 @@
             </div>
         </section>
 
+        <!-- Analyse statistique et modélisation -->
+        <section class="proj-section">
 
-        <!-- Projets statistiques -->
-        <section class="section">
-            <h2>Analyse statistique et modélisation</h2>
+            <h2 class="proj-section-title">
+                Analyse statistique et modélisation
+            </h2>
 
-            <div class="cards">
+            <div class="proj-grid">
 
-                <article class="card">
-                    <p class="eyebrow">BUT · Statistique</p>
+                <article class="proj-card">
+                    <p class="proj-label">BUT · STATISTIQUE</p>
 
                     <h3>Analyse de données de survie</h3>
 
@@ -136,9 +385,8 @@
                     </p>
                 </article>
 
-
-                <article class="card">
-                    <p class="eyebrow">BUT · Séries temporelles</p>
+                <article class="proj-card">
+                    <p class="proj-label">BUT · SÉRIES TEMPORELLES</p>
 
                     <h3>Prévision des ventes automobiles</h3>
 
@@ -155,16 +403,15 @@
                     </p>
 
                     <a href="https://canva.link/jahy4t8b0q4ldmt"
-                        class="button"
-                        target="_blank"
-                        rel="noopener noreferrer">
+                       class="button"
+                       target="_blank"
+                       rel="noopener noreferrer">
                         Consulter le rapport
-                        </a>
+                    </a>
                 </article>
 
-
-                <article class="card">
-                    <p class="eyebrow">BUT · Modélisation statistique</p>
+                <article class="proj-card">
+                    <p class="proj-label">BUT · MODÉLISATION STATISTIQUE</p>
 
                     <h3>Étude de la pollution à Shanghai</h3>
 
@@ -180,88 +427,93 @@
                         modèles ARMA, tests de comparaison
                         (Tukey et Scheffé).
                     </p>
-                    
-                        <a href="https://canva.link/zvl0qqd12gnzwch"
-                        class="button"
-                        target="_blank"
-                        rel="noopener noreferrer">
+
+                    <a href="https://canva.link/zvl0qqd12gnzwch"
+                       class="button"
+                       target="_blank"
+                       rel="noopener noreferrer">
                         Consulter la présentation
-                        </a>
+                    </a>
                 </article>
+
             </div>
         </section>
-
 
         <!-- Environnement technique -->
-        <section class="section">
-            <h2>Outils et technologies</h2>
+        <section class="proj-section">
 
-            <div class="cards">
+            <h2 class="proj-section-title">
+                Outils et technologies
+            </h2>
 
-                <article class="card">
-                    <h3>Langages et programmation</h3>
-                    <p>
-                        R, Python, SAS, SQL.
-                    </p>
-                </article>
+            <div class="proj-tools">
 
-                <article class="card">
-                    <h3>Économétrie et statistique</h3>
-                    <p>
-                        Stata, régressions, tests statistiques,
-                        séries temporelles, données de panel.
-                    </p>
-                </article>
+                <div class="proj-tools-grid">
 
-                <article class="card">
-                    <h3>Bases de données</h3>
-                    <p>
-                        Oracle, SQL Server, manipulation et transformation
-                        de données.
-                    </p>
-                </article>
+                    <article class="proj-tool">
+                        <h3>Langages et programmation</h3>
+                        <p>
+                            R, Python, SAS, SQL.
+                        </p>
+                    </article>
 
-                <article class="card">
-                    <h3>Visualisation et reporting</h3>
-                    <p>
-                        Power BI, R Shiny, tableaux de bord,
-                        indicateurs et reporting statistique.
-                    </p>
-                </article>
+                    <article class="proj-tool">
+                        <h3>Économétrie et statistique</h3>
+                        <p>
+                            Stata, régressions, tests statistiques,
+                            séries temporelles, données de panel.
+                        </p>
+                    </article>
+
+                    <article class="proj-tool">
+                        <h3>Bases de données</h3>
+                        <p>
+                            Oracle, SQL Server, manipulation et
+                            transformation de données.
+                        </p>
+                    </article>
+
+                    <article class="proj-tool">
+                        <h3>Visualisation et reporting</h3>
+                        <p>
+                            Power BI, R Shiny, tableaux de bord,
+                            indicateurs et reporting statistique.
+                        </p>
+                    </article>
+
+                </div>
 
             </div>
         </section>
 
+        <!-- Conclusion -->
+        <section class="proj-conclusion">
 
-        <!-- Navigation complémentaire -->
-        <section class="section">
-            <h2>Pour aller plus loin</h2>
+            <h2>De l'analyse à la modélisation</h2>
 
-            <div class="cards">
+            <p>
+                Ces projets illustrent la diversité des méthodes
+                statistiques et économétriques mobilisées au cours
+                de mon parcours. Ils témoignent de mon intérêt pour
+                l'analyse des données, la modélisation et l'étude
+                de problématiques liées au risque et à la finance.
+            </p>
 
-                <article class="card">
-                    <h3>Documents</h3>
-                    <p>
-                        Consultez mon CV, mes relevés de notes
-                        et mes documents académiques.
-                    </p>
-                    <a href="documents.html" class="button">Voir les documents</a>
-                </article>
+            <div class="proj-conclusion-links">
+                <a href="documents.html" class="button">
+                    Voir mes documents
+                </a>
 
-                <article class="card">
-                    <h3>Me contacter</h3>
-                    <p>
-                        Pour échanger autour de mes projets,
-                        de mon parcours ou d'une opportunité de stage.
-                    </p>
-                    <a href="contact.html" class="button">Me contacter</a>
-                </article>
-
+                <a href="contact.html" class="button">
+                    Me contacter
+                </a>
             </div>
+
         </section>
 
     </main>
 
+    <!-- Pied de page -->
     <footer>
         <p>© 2026 Mathis Vilaplana — Portfolio personnel</p>
     </footer>
